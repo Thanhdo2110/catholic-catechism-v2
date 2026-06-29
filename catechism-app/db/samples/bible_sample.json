@@ -1,0 +1,13 @@
+{
+  "books": [
+    {
+      "name_vi": "Gioan",
+      "name_en": "John",
+      "testament": "NT",
+      "book_order": 43,
+      "verses": [
+        {"chapter": 3, "verse": 16, "text_vi": "Vì Thiên Chúa yêu thế gian...","text_en": "For God so loved the world..."}
+      ]
+    }
+  ]
+}

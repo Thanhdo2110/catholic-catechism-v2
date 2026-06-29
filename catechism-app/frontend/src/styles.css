@@ -1,0 +1,33 @@
+:root{
+  --bg:#f7f7f9; --text:#111; --accent:#2b6cb0;
+}
+body{font-family:Inter,Segoe UI,Arial; background:var(--bg); color:var(--text); margin:0}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.navbar .brand{font-weight:700;cursor:pointer}
+.navbar nav button{margin-left:8px;padding:8px 12px;background:transparent;border:1px solid #eee;border-radius:6px;cursor:pointer}
+.container{padding:20px;max-width:1000px;margin:0 auto}
+.quick-actions button{margin-right:8px;padding:10px 16px;background:var(--accent);color:white;border:none;border-radius:8px}
+.list{list-style:none;padding:0}
+.list li{padding:10px;background:#fff;margin-bottom:8px;border-radius:8px}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1;padding:8px;border-radius:6px;border:1px solid #ddd}
+.card{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06);padding:12px}
+.button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px}
+.result{margin-top:12px;padding:12px;background:#e6fffa;border-radius:8px}
+.admin-section input, .admin-section textarea{width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #ddd}
+.card h2{margin-top:0}
+.card input, .card textarea{width:100%;padding:8px;margin-top:8px;border-radius:6px;border:1px solid #ddd}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:600px){
+  .navbar{flex-direction:column;align-items:flex-start}
+  .container{padding:12px}
+  .quick-actions button, .button{width:100%}
+}
+
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1724;--text:#e6eef8;--accent:#60a5fa}
+  .navbar{background:#0b1220}
+  .list li, .navbar{box-shadow:none}
+}

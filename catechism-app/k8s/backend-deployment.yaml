@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catechism-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catechism-backend
+  template:
+    metadata:
+      labels:
+        app: catechism-backend
+    spec:
+      containers:
+      - name: backend
+        image: your-registry/catechism-backend:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DATABASE_URL
+          value: mysql+pymysql://catechism:catechismpw@mysql:3306/catechism
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: catechism-backend
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000

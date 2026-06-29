@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catechism-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catechism-frontend
+  template:
+    metadata:
+      labels:
+        app: catechism-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: your-registry/catechism-frontend:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+spec:
+  selector:
+    app: catechism-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
